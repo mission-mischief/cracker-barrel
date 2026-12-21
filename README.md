@@ -1,16 +1,10 @@
 # Cracker Barrel Store Locations
 
-A dataset of Cracker Barrel restaurant and retail store locations across the United States, including coordinates, addresses, and contact information.
-
-## About
-
-This project scrapes and publishes a regularly updated JSON dataset of all Cracker Barrel locations in the US. It is intended for use in mapping applications, data analysis, and location-based services.
-
-The dataset is automatically refreshed on the 1st of every month via GitHub Actions.
+A static JSON dataset of all Cracker Barrel restaurant and retail store locations in the United States, including coordinates, addresses, and contact information.
 
 ## Data
 
-`data/cracker-barrel.json` contains all store records with the following fields:
+`data/cracker-barrel.json` contains ~647 store records with the following fields:
 
 | Field | Description |
 |---|---|
@@ -31,9 +25,9 @@ The dataset is automatically refreshed on the 1st of every month via GitHub Acti
 
 ## Data Sources
 
-Location data is sourced from **[OpenStreetMap](https://www.openstreetmap.org)** via the **[Overpass API](https://overpass-api.de)**.
+Primary location data is sourced from **[OpenStreetMap](https://www.openstreetmap.org)** via the **[Overpass API](https://overpass-api.de)**. Missing address fields are backfilled via **[Nominatim](https://nominatim.org)** reverse geocoding.
 
-OpenStreetMap is a free, open geographic database maintained by a global community of contributors and is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
+OpenStreetMap data is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
 
 > © OpenStreetMap contributors
 
