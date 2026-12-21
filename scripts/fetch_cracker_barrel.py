@@ -12,7 +12,11 @@ import requests
 
 OUTPUT = 'data/cracker-barrel.json'
 
-OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
+OVERPASS_MIRRORS = [
+    'https://overpass.kumi.systems/api/interpreter',
+    'https://overpass-api.de/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+]
 
 # Query all OSM nodes/ways/relations tagged as Cracker Barrel in the US
 QUERY = '''
@@ -31,9 +35,15 @@ HEADERS = {'User-Agent': 'cracker-barrel-dataset/1.0 (https://github.com/mission
 
 def fetch():
     print('Querying Overpass API...')
-    r = requests.post(OVERPASS_URL, data={'data': QUERY}, headers=HEADERS, timeout=90)
-    r.raise_for_status()
-    return r.json()
+    for url in OVERPASS_MIRRORS:
+        try:
+            r = requests.post(url, data={'data': QUERY}, headers=HEADERS, timeout=90)
+            r.raise_for_status()
+            print(f'Success via {url}')
+            return r.json()
+        except requests.exceptions.RequestException as e:
+            print(f'Mirror failed ({url}): {e}')
+    raise RuntimeError('All Overpass mirrors failed')
 
 
 def build_record(el, today):
