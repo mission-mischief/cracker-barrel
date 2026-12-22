@@ -1,36 +1,46 @@
-# Cracker Barrel Store Locations
+# cracker-barrel
 
-A static JSON dataset of all Cracker Barrel restaurant and retail store locations in the United States, including coordinates, addresses, and contact information.
+Standalone data repo for [Mission Mischief](https://missionmischief.online) — a community discovery game that sends players on real-world missions at real nearby locations.
 
-## Data
+**Live data:** https://mission-mischief.github.io/cracker-barrel/data/cracker-barrel.json
 
-`data/cracker-barrel.json` contains ~647 store records with the following fields:
+**Records:** 647 — static dataset, no auto-refresh
 
-| Field | Description |
-|---|---|
-| `id` | Unique identifier (`cracker_barrel_{osm_id}`) |
-| `name` | Store name |
-| `brand` | Always `"Cracker Barrel"` |
-| `type` | Always `"cracker_barrel"` |
-| `address` | Street address |
-| `city` | City |
-| `state` | State abbreviation |
-| `zip` | ZIP code |
-| `lat` | Latitude |
-| `lng` | Longitude |
-| `phone` | Phone number |
-| `store_url` | Store or brand URL |
-| `osm_id` | OpenStreetMap element ID |
-| `lastUpdated` | Date the record was last refreshed |
+---
 
-## Data Sources
+## Schema
 
-Primary location data is sourced from **[OpenStreetMap](https://www.openstreetmap.org)** via the **[Overpass API](https://overpass-api.de)**. Missing address fields are backfilled via **[Nominatim](https://nominatim.org)** reverse geocoding.
+```json
+{
+  "id": "cracker_barrel_645519820",
+  "name": "Cracker Barrel",
+  "brand": "Cracker Barrel",
+  "type": "cracker_barrel",
+  "subtype": "diner",
+  "address": null,
+  "city": "Simpsonville",
+  "state": "SC",
+  "zip": "29680",
+  "lat": 34.7109869,
+  "lng": -82.2480783,
+  "phone": null,
+  "website": "https://www.crackerbarrel.com/locations",
+  "hasEvents": false,
+  "osmId": "node/645519820",
+  "lastUpdated": "2026-12-21"
+}
+```
 
-OpenStreetMap data is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
+---
 
-> © OpenStreetMap contributors
+## Data source
+
+Scraped from Cracker Barrel store locator, supplemented with OpenStreetMap coordinates. Static dataset — no scheduled refresh.
+
+> © OpenStreetMap contributors — [ODbL](https://opendatacommons.org/licenses/odbl/)
+
+---
 
 ## License
 
-MIT © 2026 [Loyal9 LLC](https://loyal9.com)
+MIT © 2026 Loyal9 LLC
